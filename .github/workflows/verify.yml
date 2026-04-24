@@ -1,0 +1,50 @@
+name: Corpus Verification & Baseline Scoring
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  citadel:
+    name: CITADEL — verify corpus + baselines
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          cd citadel
+          pip install -r requirements.txt
+
+      - name: Verify corpus SHA
+        run: |
+          cd citadel
+          python scoring/verify_corpus.py
+
+  oracle:
+    name: ORACLE — verify corpus + baselines
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          cd oracle
+          pip install -r requirements.txt
+
+      - name: Verify corpus SHA
+        run: |
+          cd oracle
+          python scoring/verify_corpus.py
